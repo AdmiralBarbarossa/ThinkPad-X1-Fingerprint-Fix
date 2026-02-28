@@ -9,8 +9,8 @@ This guide is optimized for the **Goodix Match-on-Chip (MoC)** sensors found in 
 * **Hardware:** Goodix MoC Sensors (IDs starting with `27c6:`).
 * **OS:** Fedora Workstation 40 or newer (Fedora 41+ recommended for Gen 13/Lunar Lake support).
 
-### Incompatible Hardware 
-Applying the driver fixes below to incompatible sensors may cause `fprintd` to crash or hang.
+> [!WARNING]
+> Applying the driver fixes below to incompatible sensors may cause `fprintd` to crash or hang.
 
 * **ThinkPad X1 Carbon Gen 1 - Gen 9:**
     * **Sensor:** Synaptics ("Prometheus") or Validity.
@@ -56,8 +56,8 @@ lsusb | grep -E -i "fingerprint|27c6|06cb|04f3"
 * **Output:** `ID 04f3:xxxx Elan Microelectronics Corp.` or `ID 138a:0090 Validity Sensors`
 * This guide's driver fixes will not work. These sensors often require completely different, reverse-engineered drivers (like `libfprint-tod`). Attempting to force standard Goodix configurations may cause the `fprintd` service to crash repeatedly.
 
-> **Note:** On Lenovo's support site, you might see both Goodix and Synaptics drivers listed. Linux drivers are generally **not** hosted there; they are delivered via `fwupd` (Linux Vendor Firmware Service).
-
+> [!NOTE]
+> On Lenovo's support site, you might see both Goodix and Synaptics drivers listed. Linux drivers are generally **not** hosted there; they are delivered via `fwupd` (Linux Vendor Firmware Service).
 ---
 
 
@@ -126,11 +126,13 @@ Enroll your finger using the following command:
 sudo fprintd-enroll "$(whoami)"
 ```
 
-> **Important Tip:** Older Linux guides often suggest "swiping." **Do not swipe.** This Goodix sensor is capacitive (like a smartphone). Use firm, steady **taps**. Lift your finger completely and press again when prompted. Successful completion should conclude with `Enroll result: enroll-completed`.
+> [!TIP]
+> Older Linux guides often suggest "swiping." **Do not swipe.** This Goodix sensor is capacitive (like a smartphone). Use firm, steady **taps**. Lift your finger completely and press again when prompted. Successful completion should conclude with `Enroll result: enroll-completed`.
 
 ### Enable Authentication (The Fedora Way)
 
-Many guides or forum discussions may suggest manually editing `/etc/pam.d/system-auth` or `/etc/pam.d/system-local-login`. **On Fedora, NEVER EVER do this.** Fedora uses `authselect`. Manual edits will be overwritten by system updates.
+> [!CAUTION]
+> Many guides or forum discussions may suggest manually editing `/etc/pam.d/system-auth` or `/etc/pam.d/system-local-login`. **On Fedora, NEVER EVER do this.** Fedora uses `authselect`. Manual edits will be overwritten by system updates.
 
 1.  Enable the fingerprint feature in your current profile:
     ```bash
