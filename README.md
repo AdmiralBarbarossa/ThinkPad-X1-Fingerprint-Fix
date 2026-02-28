@@ -22,6 +22,7 @@ This guide is optimized for the **Goodix Match-on-Chip (MoC)** sensors found in 
     * **Sensor:** Often ELAN (`04f3:xxxx`) or FPC.
     * **Status:** Support is hit-or-miss. Do not use the "Sleep/Suspend" fixes in this guide for these models.
 
+> [!NOTE]
 > **Universal Utility:** If you have an older model (Gen 9 or T-series) and have *already* installed the correct drivers for your specific sensor, you **CAN** still follow **Section 2 (Restrict Enrollment)** of this guide to safely configure Fedora's authentication system.
 
 **Tested on:** Fedora 43 (Minimal), [River Compositor](https://codeberg.org/river/river) on [Lenovo X1 Carbon Gen 13](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-x-series-laptops/thinkpad-x1-carbon-13th-gen-type-21ns-21nt), [Goodix (`27c6:658c`)](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-x-series-laptops/thinkpad-x1-carbon-13th-gen-type-21ns-21nt/downloads/ds576964-goodix-fingerprint-reader-driver-for-windows-11-version-23h2-or-later-thinkpad?category=Fingerprint%20Reader).
